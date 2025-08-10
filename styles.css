@@ -1,0 +1,650 @@
+/* ==========================================================================
+   GESTIÓN ALMACÉN – CSS consolidado, claro y comentado
+   Objetivo: mantener funcionalidad intacta y un look minimal/desaturado.
+   Estructura:
+   1) Reset y base
+   2) Layout y contenedores
+   3) Secciones/pantallas
+   4) Componentes (inputs, botones, listas, tablas, tarjetas, modales, toasts)
+   5) Animaciones
+   6) Responsive
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1) RESET Y BASE
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Tipografía del sistema + fondo claro (sin gradientes) */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f6f8;
+  color: #0f1115;
+  height: 100vh;
+  overflow: hidden; /* se mantiene para el layout Electron de pantalla completa */
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==========================================================================
+   2) LAYOUT Y CONTENEDORES
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.header {
+  /* Barra superior de cada pantalla */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #e7e8ec; /* borde más sutil */
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  /* Título sin sombras y con color sobrio */
+  font-size: 2.5rem;
+  color: #1f2937;
+}
+
+.stats {
+  /* Texto de indicadores secundarios */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+.tecnico-info {
+  /* Datos del técnico en curso */
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 1.2rem;
+  color: #374151;
+}
+
+
+/* ==========================================================================
+   3) SECCIONES / PANTALLAS
+   ========================================================================== */
+
+.screen {
+  /* Panel principal de cada vista: tarjeta clara con borde y sombra suaves */
+  display: none;
+  flex: 1;
+  padding: 20px;
+  background: #ffffff;
+  margin: 10px;
+  border-radius: 12px;
+  border: 1px solid #e7e8ec;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==========================================================================
+   4) COMPONENTES
+   ========================================================================== */
+
+/* --- 4.1 Escáner / Búsqueda rápida --- */
+
+.scanner-section {
+  /* Antes: gradiente verde; ahora: panel claro con acento sutil */
+  text-align: center;
+  padding: 40px 20px;
+  background: #f8fafc;
+  color: #111827;
+  border-radius: 15px;
+  border: 1px solid #e6e7ea;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.scanner-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+.scanner-section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.scanner-section input {
+  /* Campo grande para escanear/escribir */
+  font-size: 1.5rem;
+  padding: 15px 20px;
+  border: 1px solid #d6dae1;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  background: #ffffff;
+  outline: none;
+  box-shadow: none;
+}
+
+.scanner-section input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+/* --- 4.2 Buscadores / Sugerencias --- */
+
+.search-section {
+  background: #f9fafb;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #e7e8ec;
+}
+
+.search-section h3 {
+  margin-bottom: 15px;
+  color: #495057;
+}
+
+.search-section input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1.1rem;
+  border: 1px solid #d6dae1;
+  border-radius: 8px;
+  outline: none;
+}
+
+.search-section input:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.suggestions {
+  margin-top: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 10px 15px;
+  background: #ffffff;
+  border: 1px solid #e7e8ec;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.suggestion-item:hover { background: #f3f4f6; }
+
+.suggestion-item:first-child {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.suggestion-item:last-child {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* --- 4.3 Recientes (chips) --- */
+
+.recent-section {
+  background: #f3f4f6;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.recent-section h3 {
+  margin-bottom: 15px;
+  color: #495057;
+}
+
+.recent-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.recent-item {
+  background: #ffffff;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #e7e8ec;
+  color: #374151;
+}
+
+.recent-item:hover {
+  background: #e5e7eb;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+/* --- 4.4 Carrito --- */
+
+.carrito-section {
+  background: #ffffff;
+  border: 1px solid #e7e8ec;
+  border-radius: 10px;
+  padding: 20px;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+.carrito-section h3 {
+  margin-bottom: 15px;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carrito-lista {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.carrito-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #e7e8ec;
+}
+
+.carrito-item-info { flex: 1; }
+
+.carrito-item-codigo {
+  font-weight: bold;
+  color: #1f2937;
+}
+
+.carrito-item-desc {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.carrito-item-remove {
+  /* Botón de eliminar del carrito */
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.carrito-item-remove:hover { background: #dc2626; }
+
+/* --- 4.5 Acciones / Admin --- */
+
+.actions {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding-top: 20px;
+  flex-wrap: wrap;
+}
+
+.admin-section {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #e7e8ec;
+}
+
+/* --- 4.6 Movimientos / Estadísticas --- */
+
+.movimientos-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.movimientos-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Tarjetas de resumen flotantes (estilo claro) */
+.stat-card {
+  background: #ffffff;
+  color: #111827;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: #374151;
+}
+
+.stat-card span,
+.stat-card .stat-value {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Contenedor y lista de movimientos */
+.movimientos-lista-container {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #e1e5e9;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.movimientos-lista {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-top: 15px;
+}
+
+.movimiento-item {
+  background: #ffffff;
+  border: 1px solid #e1e5e9;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.movimiento-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.movimiento-tecnico {
+  font-weight: bold;
+  color: #1f2937;
+  font-size: 1.1rem;
+}
+
+.movimiento-fecha {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.movimiento-herramientas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+
+.herramienta-item {
+  background: #f3f4f6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.herramienta-codigo {
+  font-weight: bold;
+  color: #374151;
+}
+
+/* --- 4.7 Botones --- */
+
+.btn {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  text-transform: none;   /* antes: uppercase; ahora: más sobrio */
+  letter-spacing: 0;      /* antes: 1px; ahora: normal */
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  /* Antes: gradiente azul; ahora: gris templado */
+  background: #4b5563;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #374151;
+  transform: none;
+}
+
+.btn-danger {
+  background: #ef4444;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  transform: none;
+}
+
+.btn-secondary {
+  background: #6b7280;
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+
+.btn-secondary:hover { background: #4b5563; }
+
+/* --- 4.8 Sincronización / progreso --- */
+
+.sync-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex: 1;
+}
+
+.sync-icon {
+  font-size: 5rem;
+  margin-bottom: 30px;
+  animation: spin 2s linear infinite;
+}
+
+.progress-bar {
+  width: 400px;
+  height: 20px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #3b82f6; /* acento sobrio para progreso */
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* --- 4.9 Modales y toasts --- */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5); /* backdrop más suave que el negro sólido */
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  min-width: 400px;
+  border: 1px solid #e7e8ec;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: bold;
+  z-index: 1001;
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.toast.show { transform: translateX(0); }
+
+.toast.success { background: #16a34a; }
+.toast.error   { background: #dc2626; }
+.toast.info    { background: #2563eb; }
+
+/* --- 4.10 Otros --- */
+
+#sound-indicator {
+  /* Se mantiene el “bounce” visual si lo usas para feedback */
+  animation: bounce 1s infinite;
+}
+
+.movimiento-info {
+  margin-bottom: 15px;
+  color: #495057;
+}
+
+.no-movimientos {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+
+/* ==========================================================================
+   5) ANIMACIONES
+   ========================================================================== */
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+  60% { transform: translateY(-3px); }
+}
+
+
+/* ==========================================================================
+   6) RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .screen {
+    margin: 5px;
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .scanner-section input {
+    width: 100%;
+    font-size: 1.2rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .movimientos-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .movimientos-stats {
+    grid-template-columns: 1fr; /* tarjetas de resumen en una sola columna */
+  }
+
+  .movimiento-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .movimiento-herramientas {
+    grid-template-columns: 1fr;
+  }
+}

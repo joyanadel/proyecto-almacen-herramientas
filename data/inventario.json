@@ -1,0 +1,142 @@
+[
+  {
+    "codigo": "MT001",
+    "descripcion": "Martillo de Carpintero Stanley 16oz",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A1",
+    "disponible": true
+  },
+  {
+    "codigo": "MT002",
+    "descripcion": "Martillo de Goma 12oz",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A1",
+    "disponible": true
+  },
+  {
+    "codigo": "TD001",
+    "descripcion": "Taladro Percutor Bosch Professional 850W",
+    "categoria": "Herramientas Eléctricas",
+    "ubicacion": "Estante B2",
+    "disponible": true
+  },
+  {
+    "codigo": "TD002",
+    "descripcion": "Taladro Inalámbrico DeWalt 18V",
+    "categoria": "Herramientas Eléctricas",
+    "ubicacion": "Estante B2",
+    "disponible": false
+  },
+  {
+    "codigo": "DS001",
+    "descripcion": "Destornillador Phillips #2 Stanley",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A3",
+    "disponible": false
+  },
+  {
+    "codigo": "DS002",
+    "descripcion": "Destornillador Plano 6mm Stanley",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A3",
+    "disponible": false
+  },
+  {
+    "codigo": "LL001",
+    "descripcion": "Llave Inglesa Ajustable 12 pulgadas",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A4",
+    "disponible": false
+  },
+  {
+    "codigo": "LL002",
+    "descripcion": "Juego Llaves Mixtas 8-19mm",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A4",
+    "disponible": false
+  },
+  {
+    "codigo": "SI001",
+    "descripcion": "Sierra Circular Makita 7-1/4",
+    "categoria": "Herramientas Eléctricas",
+    "ubicacion": "Estante B1",
+    "disponible": true
+  },
+  {
+    "codigo": "AM001",
+    "descripcion": "Amoladora Angular Bosch 4.5 pulgadas",
+    "categoria": "Herramientas Eléctricas",
+    "ubicacion": "Estante B3",
+    "disponible": true
+  },
+  {
+    "codigo": "ME001",
+    "descripcion": "Metro de Acero 5m Stanley",
+    "categoria": "Instrumentos de Medición",
+    "ubicacion": "Estante C1",
+    "disponible": true
+  },
+  {
+    "codigo": "ME002",
+    "descripcion": "Nivel de Burbuja 60cm",
+    "categoria": "Instrumentos de Medición",
+    "ubicacion": "Estante C1",
+    "disponible": true
+  },
+  {
+    "codigo": "CA001",
+    "descripcion": "Caja de Herramientas Metálica Grande",
+    "categoria": "Almacenamiento",
+    "ubicacion": "Estante D1",
+    "disponible": false
+  },
+  {
+    "codigo": "EX001",
+    "descripcion": "Cable Extensión 25m",
+    "categoria": "Accesorios Eléctricos",
+    "ubicacion": "Estante E1",
+    "disponible": true
+  },
+  {
+    "codigo": "EX002",
+    "descripcion": "Cable Extensión 50m",
+    "categoria": "Accesorios Eléctricos",
+    "ubicacion": "Estante E1",
+    "disponible": false
+  },
+  {
+    "codigo": "LI001",
+    "descripcion": "Lijadora Orbital Black & Decker",
+    "categoria": "Herramientas Eléctricas",
+    "ubicacion": "Estante B4",
+    "disponible": true
+  },
+  {
+    "codigo": "BR001",
+    "descripcion": "Set de Brocas HSS 1-13mm",
+    "categoria": "Accesorios",
+    "ubicacion": "Gaveta 1",
+    "disponible": true
+  },
+  {
+    "codigo": "BR002",
+    "descripcion": "Brocas para Concreto Set 6-12mm",
+    "categoria": "Accesorios",
+    "ubicacion": "Gaveta 1",
+    "disponible": true
+  },
+  {
+    "codigo": "AL001",
+    "descripcion": "Alicate Universal 8 pulgadas",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A2",
+    "disponible": true
+  },
+  {
+    "codigo": "AL002",
+    "descripcion": "Alicate de Corte 6 pulgadas",
+    "categoria": "Herramientas Manuales",
+    "ubicacion": "Estante A2",
+    "disponible": true
+  }
+]

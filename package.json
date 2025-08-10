@@ -1,0 +1,53 @@
+{
+  "name": "inventario-herramientas",
+  "version": "1.0.0",
+  "description": "Sistema de inventario de herramientas con códigos de barras",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "minify:js": "esbuild app.js --bundle --minify --platform=browser --outfile=app.js",
+    "minify:css": "postcss styles.css -o styles.css",
+    "prebuild": "npm run minify:js && npm run minify:css",
+    "build:win": "npm run prebuild && electron-builder -w",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "inventario",
+    "herramientas",
+    "codigos-barras",
+    "electron"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "devDependencies": {
+    "cssnano": "^7.1.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "esbuild": "^0.25.8",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "asar": true,
+    "compression": "maximum",
+    "appId": "com.empresa.inventario-herramientas",
+    "productName": "Inventario Herramientas",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules",
+      "!dist"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}

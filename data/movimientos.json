@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1722960000000,
+    "fecha": "2025-08-07T10:30:00.000Z",
+    "tecnicoId": "T001",
+    "tecnicoNombre": "Juan Carlos Pérez",
+    "tipo": "ENTREGA",
+    "herramientas": [
+      {
+        "codigo": "TD002",
+        "descripcion": "Taladro Inalámbrico DeWalt 18V"
+      },
+      {
+        "codigo": "BR001",
+        "descripcion": "Set de Brocas HSS 1-13mm"
+      }
+    ],
+    "cantidad": 2
+  },
+  {
+    "id": 1722963600000,
+    "fecha": "2025-08-07T11:30:00.000Z",
+    "tecnicoId": "T003",
+    "tecnicoNombre": "Carlos Alberto Silva",
+    "tipo": "ENTREGA",
+    "herramientas": [
+      {
+        "codigo": "EX002",
+        "descripcion": "Cable Extensión 50m"
+      },
+      {
+        "codigo": "AM001",
+        "descripcion": "Amoladora Angular Bosch 4.5 pulgadas"
+      },
+      {
+        "codigo": "AL001",
+        "descripcion": "Alicate Universal 8 pulgadas"
+      }
+    ],
+    "cantidad": 3
+  },
+  {
+    "id": 1722967200000,
+    "fecha": "2025-08-07T14:15:00.000Z",
+    "tecnicoId": "T002",
+    "tecnicoNombre": "María Elena López",
+    "tipo": "ENTREGA",
+    "herramientas": [
+      {
+        "codigo": "LL001",
+        "descripcion": "Llave Inglesa Ajustable 12 pulgadas"
+      },
+      {
+        "codigo": "ME001",
+        "descripcion": "Metro de Acero 5m Stanley"
+      }
+    ],
+    "cantidad": 2
+  },
+  {
+    "id": 1754783981180,
+    "fecha": "2025-08-09T23:59:41.180Z",
+    "tecnicoId": "T003",
+    "tecnicoNombre": "Carlos Alberto Silva",
+    "tipo": "ENTREGA",
+    "herramientas": [
+      {
+        "codigo": "DS001",
+        "descripcion": "Destornillador Phillips #2 Stanley"
+      },
+      {
+        "codigo": "DS002",
+        "descripcion": "Destornillador Plano 6mm Stanley"
+      },
+      {
+        "codigo": "CA001",
+        "descripcion": "Caja de Herramientas Metálica Grande"
+      }
+    ],
+    "cantidad": 3
+  },
+  {
+    "id": 1754788986669,
+    "fecha": "2025-08-10T01:23:06.669Z",
+    "tecnicoId": "T001",
+    "tecnicoNombre": "Juan Carlos Pérez",
+    "tipo": "ENTREGA",
+    "herramientas": [
+      {
+        "codigo": "LL001",
+        "descripcion": "Llave Inglesa Ajustable 12 pulgadas"
+      },
+      {
+        "codigo": "LL002",
+        "descripcion": "Juego Llaves Mixtas 8-19mm"
+      }
+    ],
+    "cantidad": 2
+  }
+]

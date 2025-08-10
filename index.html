@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario de Herramientas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Pantalla de identificación de técnico -->
+        <div id="tecnico-screen" class="screen active">
+            <div class="header">
+                <h1>🏢 ENTREGA DE HERRAMIENTAS</h1>
+                <div class="stats">
+                    <span id="entregas-hoy">📊 Entregas de hoy: 0</span>
+                    <span id="ultimo-tecnico">🕐 Último: Ninguno</span>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="scanner-section">
+                    <div class="scanner-icon">🔫</div>
+                    <h2>ESCANEA CREDENCIAL DEL TÉCNICO</h2>
+                    <input type="text" id="tecnico-input" placeholder="Código del técnico..." autocomplete="off">
+                </div>
+                
+                <div class="search-section">
+                    <h3>O buscar por nombre:</h3>
+                    <input type="text" id="tecnico-search" placeholder="Nombre del técnico..." autocomplete="off">
+                    <div id="tecnico-suggestions" class="suggestions"></div>
+                </div>
+                
+                <div class="recent-section">
+                    <h3>💡 Últimos técnicos:</h3>
+                    <div id="tecnicos-recientes" class="recent-list"></div>
+                </div>
+                
+                <div class="admin-section">
+                    <button id="ver-movimientos-inicio" class="btn btn-secondary">📋 Ver Movimientos</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de escaneo de herramientas -->
+        <div id="herramientas-screen" class="screen">
+            <div class="header">
+                <div class="tecnico-info">
+                    <span id="tecnico-actual">👤 Seleccionar técnico</span>
+                    <span id="hora-actual">🕐 --:--</span>
+                </div>
+                <button id="cambiar-tecnico" class="btn btn-secondary">Cambiar Técnico</button>
+            </div>
+            
+            <div class="main-content">
+                <div class="scanner-section">
+                    <div class="scanner-icon">🔫</div>
+                    <h2>ESCANEAR HERRAMIENTAS</h2>
+                    <input type="text" id="herramienta-input" placeholder="Código de herramienta..." autocomplete="off">
+                </div>
+                
+                <div class="search-section">
+                    <input type="text" id="herramienta-search" placeholder="Buscar por descripción..." autocomplete="off">
+                    <div id="herramienta-suggestions" class="suggestions"></div>
+                </div>
+                
+                <div class="carrito-section">
+                    <h3>📋 CARRITO (<span id="carrito-count">0</span> items) <span id="sound-indicator">🔊</span></h3>
+                    <div id="carrito-lista" class="carrito-lista"></div>
+                </div>
+                
+                <div class="actions">
+                    <button id="finalizar-entrega" class="btn btn-primary" disabled>🏁 FINALIZAR ENTREGA</button>
+                    <button id="cancelar-entrega" class="btn btn-danger">❌ CANCELAR</button>
+                    <button id="ver-movimientos" class="btn btn-secondary">📋 VER MOVIMIENTOS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de movimientos -->
+        <div id="movimientos-screen" class="screen">
+            <div class="header">
+                <h1>📋 MOVIMIENTOS PENDIENTES</h1>
+                <div class="movimientos-actions">
+                    <button id="sincronizar-ahora" class="btn btn-primary">🔄 SINCRONIZAR AHORA</button>
+                    <button id="volver-inicio" class="btn btn-secondary">⬅️ VOLVER</button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="movimientos-stats">
+                    <div class="stat-card">
+                        <h3>📊 Total Movimientos</h3>
+                        <span id="total-movimientos">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>📅 Hoy</h3>
+                        <span id="movimientos-hoy">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🔄 Sin Sincronizar</h3>
+                        <span id="movimientos-pendientes">0</span>
+                    </div>
+                </div>
+                
+                <div class="movimientos-lista-container">
+                    <h3>🗂️ Últimos Movimientos</h3>
+                    <div id="movimientos-lista" class="movimientos-lista"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla de sincronización -->
+        <div id="sync-screen" class="screen">
+            <div class="sync-content">
+                <div class="sync-icon">⚙️</div>
+                <h2>Sincronizando con Dataverse...</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <p id="sync-status">Preparando sincronización...</p>
+                <button id="sync-manual" class="btn btn-primary" style="display: none;">Sincronizar Manualmente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title">Confirmar</h3>
+            <p id="modal-message">¿Estás seguro?</p>
+            <div class="modal-actions">
+                <button id="modal-confirm" class="btn btn-primary">Confirmar</button>
+                <button id="modal-cancel" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast para notificaciones -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

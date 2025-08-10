@@ -1,0 +1,92 @@
+[
+  {
+    "id": "T001",
+    "nombre": "Juan Carlos Pérez",
+    "cargo": "Técnico Eléctrico",
+    "departamento": "Mantención",
+    "activo": true,
+    "telefono": "+56912345678",
+    "email": "juan.perez@empresa.com"
+  },
+  {
+    "id": "T002",
+    "nombre": "María Elena López",
+    "cargo": "Técnico Mecánico",
+    "departamento": "Mantención",
+    "activo": true,
+    "telefono": "+56987654321",
+    "email": "maria.lopez@empresa.com"
+  },
+  {
+    "id": "T003",
+    "nombre": "Carlos Alberto Silva",
+    "cargo": "Técnico en Soldadura",
+    "departamento": "Producción",
+    "activo": true,
+    "telefono": "+56911223344",
+    "email": "carlos.silva@empresa.com"
+  },
+  {
+    "id": "T004",
+    "nombre": "Ana Patricia Rojas",
+    "cargo": "Técnico Electrónico",
+    "departamento": "Mantención",
+    "activo": true,
+    "telefono": "+56955667788",
+    "email": "ana.rojas@empresa.com"
+  },
+  {
+    "id": "T005",
+    "nombre": "Roberto Miguel Torres",
+    "cargo": "Técnico Instrumentista",
+    "departamento": "Control",
+    "activo": true,
+    "telefono": "+56933445566",
+    "email": "roberto.torres@empresa.com"
+  },
+  {
+    "id": "T006",
+    "nombre": "Patricia Isabel Morales",
+    "cargo": "Técnico en Automatización",
+    "departamento": "Mantención",
+    "activo": true,
+    "telefono": "+56977889900",
+    "email": "patricia.morales@empresa.com"
+  },
+  {
+    "id": "T007",
+    "nombre": "Diego Fernando Castro",
+    "cargo": "Técnico Mecánico Senior",
+    "departamento": "Mantención",
+    "activo": true,
+    "telefono": "+56944556677",
+    "email": "diego.castro@empresa.com"
+  },
+  {
+    "id": "T008",
+    "nombre": "Carmen Rosa Herrera",
+    "cargo": "Técnico Eléctrico",
+    "departamento": "Mantención",
+    "activo": false,
+    "telefono": "+56966778899",
+    "email": "carmen.herrera@empresa.com"
+  },
+  {
+    "id": "T009",
+    "nombre": "Francisco Javier Mendoza",
+    "cargo": "Técnico en Refrigeración",
+    "departamento": "Mantención",
+    "activo": true,
+    "telefono": "+56988990011",
+    "email": "francisco.mendoza@empresa.com"
+  },
+  {
+    "id": "T010",
+    "nombre": "Mónica Andrea Vásquez",
+    "cargo": "Técnico en Seguridad",
+    "departamento": "Seguridad",
+    "activo": true,
+    "telefono": "+56922334455",
+    "email": "monica.vasquez@empresa.com"
+  }
+]
